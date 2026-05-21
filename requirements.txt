@@ -1,0 +1,142 @@
+# ============================================================
+# requirements.txt - Danh sách thư viện Python cần thiết
+# ============================================================
+# CÀI ĐẶT: pip install -r requirements.txt
+#
+# GIẢI THÍCH CÁCH PIN VERSION:
+# ============================================================
+# ==X.Y.Z   → Pin cứng, chỉ dùng đúng version này
+# >=X.Y     → Tối thiểu version này, mới hơn được
+# ~=X.Y.Z   → Compatible release: >=X.Y.Z, <X.(Y+1)
+#              Ví dụ: ~=0.27.0 có nghĩa >=0.27.0, <0.28
+# >=X,<Y    → Trong khoảng (dùng khi cần kiểm soát chặt)
+#
+# NGUYÊN TẮC:
+# - Pin chặt những lib có API thay đổi nhiều (FastAPI, SQLAlchemy)
+# - Để thoáng hơn những lib stable (loguru, python-dotenv)
+# - KHÔNG pin httpx riêng → để python-telegram-bot tự resolve
+# 
+#
+# GIẢI THÍCH TỪNG NHÓM THƯ VIỆN:
+# ============================================================
+
+# ─── TELEGRAM BOT ───────────────────────────────────────────
+# python-telegram-bot: Thư viện chính để làm bot Telegram
+# - Ưu điểm: Documentation tốt, community lớn, hỗ trợ async
+# - Nhược điểm: Cú pháp hơi verbose so với aiogram
+# - Alternative: aiogram (nhanh hơn, nhưng khó học hơn)
+#
+# python-telegram-bot 21.x: API ổn định, dùng httpx>=0.27
+# 20.x yêu cầu httpx~=0.25.2 → conflict với httpx mới hơn
+# 21.x không giới hạn httpx → dùng httpx version mới nhất
+python-telegram-bot==21.6
+
+# ─── WEB FRAMEWORK ──────────────────────────────────────────
+# FastAPI: Framework web async hiện đại
+# - Ưu điểm: Tự động tạo API docs, type hints, async native
+# - Nhược điểm: Ecosystem nhỏ hơn Flask
+# - Alternative: Flask (đơn giản hơn nhưng không có async)
+fastapi==0.115.0
+
+# Uvicorn: ASGI server để chạy FastAPI
+# - ASGI = Asynchronous Server Gateway Interface
+# - Thay thế cho WSGI (dùng trong Flask/Django)
+# [standard] = cài thêm uvloop (Linux) + websockets
+uvicorn[standard]==0.32.0
+
+# Jinja2: Template engine để render HTML
+# - FastAPI dùng Jinja2 để render trang web server-side
+jinja2==3.1.4
+
+# python-multipart: Xử lý form data (upload file, form submit)
+python-multipart==0.0.12
+
+# ─── DATABASE ───────────────────────────────────────────────
+# SQLAlchemy: ORM (Object-Relational Mapper)
+# SQLAlchemy 2.x: ORM với async support
+# - Biến Python class thành database table
+# - Hỗ trợ cả SQLite và PostgreSQL (chỉ đổi connection string)
+# - Ưu điểm: Không cần viết SQL thô, dễ migrate
+# sqlalchemy==2.0.25
+sqlalchemy==2.0.36
+
+
+# Alembic: Database migration tool
+# - Quản lý thay đổi schema DB theo version
+# - Như "git" cho database schema
+# alembic==1.13.1
+alembic==1.14.0
+
+# aiosqlite: Async driver cho SQLite
+# - Cần thiết khi dùng SQLAlchemy async với SQLite
+# aiosqlite==0.19.0
+aiosqlite==0.20.0
+
+# asyncpg: Async driver cho PostgreSQL (dùng khi production)
+# asyncpg==0.29.0
+# asyncpg==0.30.0
+
+# psycopg2-binary: Sync driver cho PostgreSQL
+# psycopg2-binary==2.9.9
+# psycopg2-binary==2.9.10
+
+# ─── SCHEDULER ──────────────────────────────────────────────
+# APScheduler: Lên lịch chạy task định kỳ
+# - Ưu điểm: Nhẹ, dễ dùng, không cần Redis
+# - Nhược điểm: Không scale được khi cần nhiều worker
+# - Alternative: Celery (mạnh hơn, cần Redis/RabbitMQ)
+apscheduler==3.10.4
+
+# ─── HTTP CLIENT ────────────────────────────────────────────
+# httpx: HTTP client async hiện đại
+# - Ưu điểm: Hỗ trợ async/await, HTTP/2, tương tự requests
+# - Nhược điểm: API khác requests một chút
+# - Alternative: aiohttp (phổ biến hơn trong async Python)
+# httpx==0.26.0
+#
+# httpx: Async HTTP client để check Facebook/TikTok/Instagram
+# KHÔNG pin version → tự động resolve theo python-telegram-bot
+# python-telegram-bot 21.x yêu cầu httpx>=0.27
+httpx>=0.27.0
+
+# requests: HTTP client đồng bộ (dùng khi không cần async)
+requests==2.31.0
+
+# ─── AUTH & SECURITY ────────────────────────────────────────
+# python-jose: Tạo và verify JWT token cho web dashboard
+python-jose[cryptography]==3.3.0
+
+# passlib: Hash password an toàn (dùng bcrypt)
+passlib[bcrypt]==1.7.4
+
+# ─── CONFIG & ENV ───────────────────────────────────────────
+# python-dotenv: Đọc file .env vào os.environ
+# python-dotenv==1.0.0
+python-dotenv==1.0.1
+
+# pydantic-settings: Validate và parse config từ env
+# - Tích hợp tốt với FastAPI và Pydantic
+# pydantic-settings==2.1.0
+pydantic-settings==2.6.1
+
+# ─── LOGGING ────────────────────────────────────────────────
+# loguru: Logging đẹp hơn, dễ dùng hơn logging built-in
+# - Tự động rotate log file
+# - Màu sắc trong console
+# - Ưu điểm: Đơn giản, ít config
+loguru==0.7.2
+
+# ─── DATA PROCESSING ────────────────────────────────────────
+# pandas: Xử lý import/export CSV (chỉ dùng cho admin batch import)
+# Nặng (~30MB), có thể thay bằng csv built-in nếu muốn nhẹ hơn
+# pandas==2.2.0
+# pandas==2.2.3
+
+# ─── UTILITIES ──────────────────────────────────────────────
+# python-dateutil: Parse và format datetime dễ dàng
+# python-dateutil==2.8.2
+python-dateutil==2.9.0
+
+# ─── WEBSOCKET (Realtime Dashboard) ─────────────────────────
+# websockets: WebSocket server cho realtime update
+websockets==12.0

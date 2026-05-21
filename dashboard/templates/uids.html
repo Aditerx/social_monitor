@@ -1,0 +1,235 @@
+<!-- dashboard/templates/uids.html -->
+{% extends "base.html" %}
+
+{% block extra_css %}
+.filter-bar { background: white; border-radius: 12px; padding: 1rem 1.25rem; }
+.platform-badge { font-size: 0.8rem; padding: .3rem .6rem; border-radius: 6px; }
+{% endblock %}
+
+{% block content %}
+<!-- ── Filter Bar ── -->
+<div class="filter-bar shadow-sm mb-3">
+    <form method="GET" action="/uids" class="row g-2 align-items-center">
+        <!-- Search -->
+        <div class="col-md-4">
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-search text-muted"></i>
+                </span>
+                <input type="text" name="search" class="form-control border-start-0"
+                       placeholder="Tìm UID, username, ghi chú..."
+                       value="{{ search_query or '' }}">
+            </div>
+        </div>
+
+        <!-- Platform filter -->
+        <div class="col-md-2">
+            <select name="platform" class="form-select">
+                <option value="">Tất cả platform</option>
+                <option value="facebook" {% if platform_filter == 'facebook' %}selected{% endif %}>📘 Facebook</option>
+                <option value="tiktok"   {% if platform_filter == 'tiktok' %}selected{% endif %}>🎥 TikTok</option>
+                <option value="instagram"{% if platform_filter == 'instagram' %}selected{% endif %}>📸 Instagram</option>
+            </select>
+        </div>
+
+        <!-- Status filter -->
+        <div class="col-md-2">
+            <select name="status" class="form-select">
+                <option value="">Tất cả trạng thái</option>
+                <option value="live"    {% if status_filter == 'live' %}selected{% endif %}>🟢 LIVE</option>
+                <option value="die"     {% if status_filter == 'die' %}selected{% endif %}>🔴 DIE</option>
+                <option value="unknown" {% if status_filter == 'unknown' %}selected{% endif %}>⚪ Unknown</option>
+            </select>
+        </div>
+
+        <div class="col-md-auto">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-funnel me-1"></i>Lọc
+            </button>
+            <a href="/uids" class="btn btn-outline-secondary ms-1">
+                <i class="bi bi-x-circle me-1"></i>Xóa filter
+            </a>
+        </div>
+
+        <!-- Kết quả -->
+        <div class="col-md-auto ms-auto text-muted small">
+            <b>{{ total }}</b> kết quả
+        </div>
+    </form>
+</div>
+
+<!-- ── Data Table ── -->
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <span class="fw-semibold">
+            <i class="bi bi-table me-1"></i>
+            Danh sách UID
+            {% if platform_filter %}
+                - {{ platform_filter|capitalize }}
+            {% endif %}
+        </span>
+        <div class="d-flex gap-2">
+            <a href="/export" class="btn btn-sm btn-outline-success">
+                <i class="bi bi-download me-1"></i>Export CSV
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:50px">ID</th>
+                    <th>Platform</th>
+                    <th>UID</th>
+                    <th>Username</th>
+                    <th>Tên hiển thị</th>
+                    <th>Trạng thái</th>
+                    <th>Verified</th>
+                    <th>Ghi chú</th>
+                    <th>Kiểm tra cuối</th>
+                    <th style="width:100px">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for uid in uids %}
+                <tr id="row-{{ uid.id }}">
+                    <td class="text-muted small">#{{ uid.id }}</td>
+
+                    <td>
+                        {% if uid.platform == 'facebook' %}
+                            <span class="badge bg-primary bg-opacity-10 text-primary platform-badge">📘 FB</span>
+                        {% elif uid.platform == 'tiktok' %}
+                            <span class="badge bg-dark bg-opacity-10 text-dark platform-badge">🎥 TT</span>
+                        {% else %}
+                            <span class="badge bg-danger bg-opacity-10 text-danger platform-badge">📸 IG</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <code class="small">{{ uid.uid[:25] }}{% if uid.uid|length > 25 %}...{% endif %}</code>
+                    </td>
+
+                    <td class="small">{{ uid.username or '-' }}</td>
+
+                    <td class="small text-muted">
+                        {{ (uid.display_name or '-')[:30] }}
+                    </td>
+
+                    <td>
+                        <span class="status-dot {{ uid.status }}"></span>
+                        {% if uid.status == 'live' %}
+                            <span class="text-success fw-semibold small">LIVE</span>
+                        {% elif uid.status == 'die' %}
+                            <span class="text-danger fw-semibold small">DIE</span>
+                        {% else %}
+                            <span class="text-muted small">Unknown</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-center">
+                        {% if uid.is_verified %}✅{% else %}-{% endif %}
+                    </td>
+
+                    <td class="small text-muted">
+                        {{ (uid.note or '-')[:30] }}
+                    </td>
+
+                    <td class="small text-muted">
+                        {% if uid.last_checked_at %}
+                            {{ uid.last_checked_at.strftime('%d/%m %H:%M') }}
+                        {% else %}
+                            Chưa check
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger"
+                                onclick="deleteUID({{ uid.id }}, '{{ uid.uid }}')"
+                                title="Xóa UID">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="10" class="text-center py-5 text-muted">
+                        <div class="mb-2" style="font-size:3rem">📭</div>
+                        Không có UID nào phù hợp.<br>
+                        <a href="/uids" class="btn btn-sm btn-primary mt-2">Xem tất cả</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ── Pagination ── -->
+    {% if total_pages > 1 %}
+    <div class="card-footer bg-white border-top-0">
+        <nav>
+            <ul class="pagination justify-content-center mb-0">
+                <!-- Trang trước -->
+                <li class="page-item {% if page == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="?page={{ page - 1 }}&platform={{ platform_filter or '' }}&status={{ status_filter or '' }}&search={{ search_query or '' }}">
+                        ‹ Trước
+                    </a>
+                </li>
+
+                <!-- Số trang -->
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == page or (p >= page - 2 and p <= page + 2) or p == 1 or p == total_pages %}
+                        {% if p > 1 and p < page - 2 and loop.first == false %}
+                            <li class="page-item disabled"><span class="page-link">…</span></li>
+                        {% endif %}
+                        <li class="page-item {% if p == page %}active{% endif %}">
+                            <a class="page-link" href="?page={{ p }}&platform={{ platform_filter or '' }}&status={{ status_filter or '' }}&search={{ search_query or '' }}">
+                                {{ p }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Trang sau -->
+                <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+                    <a class="page-link" href="?page={{ page + 1 }}&platform={{ platform_filter or '' }}&status={{ status_filter or '' }}&search={{ search_query or '' }}">
+                        Sau ›
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="text-center text-muted small mt-2">
+            Trang {{ page }}/{{ total_pages }} | Tổng {{ total }} bản ghi
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function deleteUID(uidId, uidValue) {
+    // Confirm dialog
+    if (!confirm(`Xóa UID "${uidValue}"?\nHành động này không thể hoàn tác!`)) return;
+
+    try {
+        const res = await fetch(`/api/uids/${uidId}`, { method: 'DELETE' });
+        const data = await res.json();
+
+        if (data.success) {
+            // Xóa row khỏi table không cần reload
+            const row = document.getElementById(`row-${uidId}`);
+            if (row) {
+                row.style.transition = 'opacity 0.3s';
+                row.style.opacity = '0';
+                setTimeout(() => row.remove(), 300);
+            }
+        } else {
+            alert('Lỗi: ' + data.detail);
+        }
+    } catch (err) {
+        alert('Lỗi kết nối: ' + err.message);
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,159 @@
+<!-- dashboard/templates/dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ── Stats Cards ── -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="bg-primary bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-collection fs-4 text-primary"></i>
+                </div>
+                <div>
+                    <div class="text-muted small">Tổng UID</div>
+                    <div class="fw-bold fs-3" id="stat-total">{{ stats.total }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="bg-success bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-check-circle fs-4 text-success"></i>
+                </div>
+                <div>
+                    <div class="text-muted small">LIVE</div>
+                    <div class="fw-bold fs-3 text-success" id="stat-live">{{ stats.live }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="bg-danger bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-x-circle fs-4 text-danger"></i>
+                </div>
+                <div>
+                    <div class="text-muted small">DIE</div>
+                    <div class="fw-bold fs-3 text-danger" id="stat-die">{{ stats.die }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="bg-warning bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-question-circle fs-4 text-warning"></i>
+                </div>
+                <div>
+                    <div class="text-muted small">Unknown</div>
+                    <div class="fw-bold fs-3 text-warning">{{ stats.unknown }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Charts + Recent ── -->
+<div class="row g-3">
+    <!-- Biểu đồ platform -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-pie-chart me-1"></i> Theo nền tảng
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                <canvas id="platformChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- UID thêm gần đây -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-semibold"><i class="bi bi-clock-history me-1"></i> UID mới thêm</span>
+                <a href="/uids" class="btn btn-sm btn-outline-primary">Xem tất cả</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Platform</th>
+                            <th>UID</th>
+                            <th>Username</th>
+                            <th>Trạng thái</th>
+                            <th>Thêm lúc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for uid in recent_uids %}
+                        <tr>
+                            <td>
+                                {% if uid.platform == 'facebook' %}📘
+                                {% elif uid.platform == 'tiktok' %}🎥
+                                {% else %}📸{% endif %}
+                                {{ uid.platform|capitalize }}
+                            </td>
+                            <td><code class="small">{{ uid.uid[:20] }}{% if uid.uid|length > 20 %}...{% endif %}</code></td>
+                            <td>{{ uid.username or '-' }}</td>
+                            <td>
+                                {% if uid.status == 'live' %}
+                                    <span class="badge badge-live">🟢 LIVE</span>
+                                {% elif uid.status == 'die' %}
+                                    <span class="badge badge-die">🔴 DIE</span>
+                                {% else %}
+                                    <span class="badge badge-unknown">⚪ Unknown</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted small">
+                                {{ uid.created_at.strftime('%d/%m %H:%M') }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                Chưa có UID nào. <a href="/uids">Thêm ngay?</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── Pie chart theo platform ──
+const platformData = {
+    labels: ['Facebook', 'TikTok', 'Instagram'],
+    datasets: [{
+        data: [
+            {{ stats.by_platform.facebook }},
+            {{ stats.by_platform.tiktok }},
+            {{ stats.by_platform.instagram }}
+        ],
+        backgroundColor: ['#1877F2', '#010101', '#E1306C'],
+        borderWidth: 0,
+    }]
+};
+
+new Chart(document.getElementById('platformChart'), {
+    type: 'doughnut',
+    data: platformData,
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { position: 'bottom' }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,675 @@
+2026-05-21 16:20:08 | CRITICAL | __main__:main:195 | ❌ Lỗi nghiêm trọng: The asyncio extension requires an async driver to be used. The loaded 'pysqlite' is not async.
+
+2026-05-21 21:36:48 | CRITICAL | __main__:main:195 | ❌ Lỗi nghiêm trọng: The asyncio extension requires an async driver to be used. The loaded 'pysqlite' is not async.
+
+2026-05-21 21:39:26 | CRITICAL | __main__:main:195 | ❌ Lỗi nghiêm trọng: No module named 'bot.handlers.social_handlers'
+
+2026-05-21 21:47:52 | CRITICAL | __main__:main:195 | ❌ Lỗi nghiêm trọng: (sqlite3.OperationalError) table uids already exists
+[SQL: 
+CREATE TABLE uids (
+	id INTEGER NOT NULL, 
+	uid VARCHAR(255) NOT NULL, 
+	platform VARCHAR(50) NOT NULL, 
+	type VARCHAR(50) NOT NULL, 
+	status VARCHAR(20) NOT NULL, 
+	username VARCHAR(255), 
+	display_name VARCHAR(500), 
+	is_verified BOOLEAN NOT NULL, 
+	note TEXT, 
+	category VARCHAR(100), 
+	added_by INTEGER, 
+	created_at DATETIME DEFAULT (CURRENT_TIMESTAMP) NOT NULL, 
+	updated_at DATETIME DEFAULT (CURRENT_TIMESTAMP) NOT NULL, 
+	last_checked_at DATETIME, 
+	PRIMARY KEY (id)
+)
+
+]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+2026-05-21 22:06:03 | ERROR    | bot.main:error_handler:125 | ❌ Lỗi khi xử lý update: invalid literal for int() with base 10: 'live'
+
+2026-05-21 22:06:03 | ERROR    | bot.main:error_handler:126 | invalid literal for int() with base 10: 'live'
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001ABFCDCB7E0>
+    │       └ <function run at 0x000001ABF9690680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001ABFCD8FB90>
+           │      └ <function Runner.run at 0x000001ABFA1E27A0>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001ABFA1E0400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001ABFBC5BB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001ABFA1E2160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001ABFA1345E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001ABFFBD3BC0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001ABFD3FA8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001ABFD3FBA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001ABFF6D3600>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001ABFD3FBB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001ABFF6D3600>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001ABFF775F40>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001ABFFC08D00>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'live']
+               └ ['facebook', 'filter', 'live']
+
+ValueError: invalid literal for int() with base 10: 'live'
+
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001ABFCDCB7E0>
+    │       └ <function run at 0x000001ABF9690680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001ABFCD8FB90>
+           │      └ <function Runner.run at 0x000001ABFA1E27A0>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001ABFA1E0400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001ABFBC5BB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001ABFA1E2160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001ABFA1345E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFF850730>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001ABFFBD3BC0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001ABFD3FA8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001ABFD3FBA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001ABFF6D3600>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001ABFD3FBB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001ABFF6D3600>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001ABFF775F40>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001ABFFC08D00>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'live']
+               └ ['facebook', 'filter', 'live']
+
+ValueError: invalid literal for int() with base 10: 'live'
+2026-05-21 22:06:07 | ERROR    | bot.main:error_handler:125 | ❌ Lỗi khi xử lý update: invalid literal for int() with base 10: 'die'
+
+2026-05-21 22:06:07 | ERROR    | bot.main:error_handler:126 | invalid literal for int() with base 10: 'die'
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001ABFCDCB7E0>
+    │       └ <function run at 0x000001ABF9690680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001ABFCD8FB90>
+           │      └ <function Runner.run at 0x000001ABFA1E27A0>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001ABFA1E0400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001ABFBC5BB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001ABFA1E2160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001ABFA1345E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001ABFF16EDC0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001ABFD3FA8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001ABFD3FBA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001ABFF8347C0>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001ABFD3FBB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001ABFF8347C0>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001ABFF819340>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001ABFF80F620>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'die']
+               └ ['facebook', 'filter', 'die']
+
+ValueError: invalid literal for int() with base 10: 'die'
+
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001ABFCDCB7E0>
+    │       └ <function run at 0x000001ABF9690680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001ABFCD8FB90>
+           │      └ <function Runner.run at 0x000001ABFA1E27A0>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001ABFA1E0400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001ABFBC2F560>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001ABFBC5BB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001ABFA1E2160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001ABFA1345E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ABFFC05360>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001ABFF16EDC0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001ABFD3FA8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001ABFD3FBA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001ABFF8347C0>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001ABFD3FBB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001ABFF0BABD0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001ABFF8347C0>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001ABFF819340>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001ABFF80F620>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'die']
+               └ ['facebook', 'filter', 'die']
+
+ValueError: invalid literal for int() with base 10: 'die'
+2026-05-21 22:31:00 | ERROR    | database.connection:get_db:180 | Database error: expected token 'name', got 'end of statement block'
+
+2026-05-21 22:31:03 | ERROR    | database.connection:get_db:180 | Database error: expected token 'name', got 'end of statement block'
+
+2026-05-21 22:31:12 | ERROR    | database.connection:get_db:180 | Database error: expected token 'name', got 'end of statement block'
+
+2026-05-21 23:18:35 | ERROR    | bot.main:error_handler:125 | ❌ Lỗi khi xử lý update: invalid literal for int() with base 10: 'live'
+
+2026-05-21 23:18:35 | ERROR    | bot.main:error_handler:126 | invalid literal for int() with base 10: 'live'
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001C8E654B7E0>
+    │       └ <function run at 0x000001C8E2E60680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001C8E650FB90>
+           │      └ <function Runner.run at 0x000001C8E4F227A0>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001C8E4F20400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001C8E53DBB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001C8E4F22160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001C8E4E745E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001C8E31718C0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001C8E6B7A8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001C8E6B7BA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001C8E8ED39C0>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001C8E6B7BB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001C8E8ED39C0>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001C8E900F440>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001C8E9403380>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'live']
+               └ ['facebook', 'filter', 'live']
+
+ValueError: invalid literal for int() with base 10: 'live'
+
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001C8E654B7E0>
+    │       └ <function run at 0x000001C8E2E60680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001C8E650FB90>
+           │      └ <function Runner.run at 0x000001C8E4F227A0>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001C8E4F20400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001C8E53DBB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001C8E4F22160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001C8E4E745E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E9458280>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001C8E31718C0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001C8E6B7A8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001C8E6B7BA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001C8E8ED39C0>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001C8E6B7BB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001C8E8ED39C0>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001C8E900F440>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001C8E9403380>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:live', from_user=User(first_n...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'live']
+               └ ['facebook', 'filter', 'live']
+
+ValueError: invalid literal for int() with base 10: 'live'
+2026-05-21 23:18:38 | ERROR    | bot.main:error_handler:125 | ❌ Lỗi khi xử lý update: invalid literal for int() with base 10: 'die'
+
+2026-05-21 23:18:38 | ERROR    | bot.main:error_handler:126 | invalid literal for int() with base 10: 'die'
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001C8E654B7E0>
+    │       └ <function run at 0x000001C8E2E60680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001C8E650FB90>
+           │      └ <function Runner.run at 0x000001C8E4F227A0>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001C8E4F20400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001C8E53DBB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001C8E4F22160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001C8E4E745E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001C8E93D6B20>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001C8E6B7A8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001C8E6B7BA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001C8E9024540>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001C8E6B7BB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001C8E9024540>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001C8E900E040>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001C8E9403A10>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'die']
+               └ ['facebook', 'filter', 'die']
+
+ValueError: invalid literal for int() with base 10: 'die'
+
+Traceback (most recent call last):
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\run.py", line 212, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001C8E654B7E0>
+    │       └ <function run at 0x000001C8E2E60680>
+    └ <module 'asyncio' from 'C:\\Program Files\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001C8E650FB90>
+           │      └ <function Runner.run at 0x000001C8E4F227A0>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at D:\Work\files\mnt\user-data\outputs\social_monitor\run.py:188> wait_for=<...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001C8E4F20400>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001C8E5920620>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001C8E53DBB00>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001C8E4F22160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001C8E4E745E0>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C8E93E5930>()>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1207, in __create_task_callback
+    return await coroutine  # type: ignore[misc]
+                 └ <coroutine object Application.__process_update_wrapper at 0x000001C8E93D6B20>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1269, in __process_update_wrapper
+    await self._update_processor.process_update(update, self.process_update(update))
+          │    │                 │              │       │    │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 │              │       │    └ <function Application.process_update at 0x000001C8E6B7A8E0>
+          │    │                 │              │       └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+          │    │                 │              └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    │                 └ <function BaseUpdateProcessor.process_update at 0x000001C8E6B7BA60>
+          │    └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+          └ Application[bot=ExtBot[token=8875932479:AAFk3wpF9koqYjUxITWkwbrnhOA_AGme7lI]]
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 153, in process_update
+    await self.do_process_update(update, coroutine)
+          │    │                 │       └ <coroutine object Application.process_update at 0x000001C8E9024540>
+          │    │                 └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+          │    └ <function SimpleUpdateProcessor.do_process_update at 0x000001C8E6B7BB00>
+          └ <telegram.ext._baseupdateprocessor.SimpleUpdateProcessor object at 0x000001C8E88EAED0>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_baseupdateprocessor.py", line 178, in do_process_update
+    await coroutine
+          └ <coroutine object Application.process_update at 0x000001C8E9024540>
+> File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_application.py", line 1335, in process_update
+    await coroutine
+          └ <coroutine object BaseHandler.handle_update at 0x000001C8E900E040>
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+                 │    │        │       └ <telegram.ext._callbackcontext.CallbackContext object at 0x000001C8E9403A10>
+                 │    │        └ Update(callback_query=CallbackQuery(chat_instance='-5672167956899434029', data='facebook:filter:die', from_user=User(first_na...
+                 │    └ <member 'callback' of 'BaseHandler' objects>
+                 └ CallbackQueryHandler[callback=facebook_list_callback]
+
+  File "D:\Work\files\mnt\user-data\outputs\social_monitor\bot\handlers\facebook.py", line 81, in facebook_list_callback
+    page = int(parts[2]) if len(parts) > 2 else 1
+               │                └ ['facebook', 'filter', 'die']
+               └ ['facebook', 'filter', 'die']
+
+ValueError: invalid literal for int() with base 10: 'die'

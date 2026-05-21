@@ -1,0 +1,193 @@
+{# dashboard/templates/base.html #}
+{# ============================================================
+GIẢI THÍCH JINJA2 TEMPLATE INHERITANCE:
+
+Jinja block tag examples live in this Jinja comment so they are not parsed.
+base.html định nghĩa layout chung (navbar, sidebar...).
+Các trang con extend base.html và chỉ cần fill content.
+
+Pattern:
+  base.html     → layout chung
+  dashboard.html -> extends base, fill content
+  uids.html      -> extends base, fill content
+
+Lợi ích: Thay đổi navbar/footer → chỉ sửa base.html,
+          tất cả trang con tự cập nhật.
+============================================================ #}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title }} - Social Monitor{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* ── Custom CSS ── */
+        body { background-color: #f0f2f5; }
+
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding-top: 1rem;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.75);
+            padding: .6rem 1.2rem;
+            border-radius: 8px;
+            margin: 2px 8px;
+            transition: all 0.2s;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .sidebar-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            border-radius: 12px;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .badge-live { background-color: #198754; }
+        .badge-die  { background-color: #dc3545; }
+        .badge-unknown { background-color: #6c757d; }
+
+        .status-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-dot.live    { background: #198754; box-shadow: 0 0 6px #198754; }
+        .status-dot.die     { background: #dc3545; }
+        .status-dot.unknown { background: #adb5bd; }
+
+        .main-content { padding: 1.5rem; }
+
+        .table th { font-weight: 600; font-size: 0.85rem; color: #6c757d; text-transform: uppercase; }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- ── Sidebar ── -->
+        <div class="col-md-2 sidebar px-0">
+            <div class="sidebar-brand">
+                🤖 Social Monitor
+            </div>
+
+            <nav class="nav flex-column">
+                <a class="nav-link {% if request.url.path == '/' %}active{% endif %}" href="/">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link {% if '/uids' in request.url.path %}active{% endif %}" href="/uids">
+                    <i class="bi bi-list-ul me-2"></i> Quản lý UID
+                </a>
+                <hr class="text-secondary">
+                <a class="nav-link" href="/uids?platform=facebook">
+                    <span class="me-2">📘</span> Facebook
+                </a>
+                <a class="nav-link" href="/uids?platform=tiktok">
+                    <span class="me-2">🎥</span> TikTok
+                </a>
+                <a class="nav-link" href="/uids?platform=instagram">
+                    <span class="me-2">📸</span> Instagram
+                </a>
+                <hr class="text-secondary">
+                <div class="px-3 pt-2 text-secondary small">
+                    <i class="bi bi-person-circle me-1"></i>
+                    {{ current_user }}
+                </div>
+                <a class="nav-link text-danger mt-1" href="/logout">
+                    <i class="bi bi-box-arrow-left me-2"></i> Đăng xuất
+                </a>
+            </nav>
+        </div>
+
+        <!-- ── Main Content ── -->
+        <div class="col-md-10 main-content">
+            <!-- Top bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="mb-0 fw-bold">{{ page_title }}</h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-muted small" id="last-updated">
+                        Cập nhật: {{ moment_now if moment_now else 'N/A' }}
+                    </span>
+                    <button class="btn btn-sm btn-outline-primary" onclick="refreshStats()">
+                        <i class="bi bi-arrow-clockwise"></i> Làm mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flash messages -->
+            {% if flash_message %}
+            <div class="alert alert-{{ flash_type|default('info') }} alert-dismissible fade show">
+                {{ flash_message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+
+            <!-- Page content -->
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script>
+// ── Realtime refresh mỗi 30 giây ──
+async function refreshStats() {
+    try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+
+        // Cập nhật các stat cards nếu có
+        if (document.getElementById('stat-total'))
+            document.getElementById('stat-total').textContent = data.total;
+        if (document.getElementById('stat-live'))
+            document.getElementById('stat-live').textContent = data.live;
+        if (document.getElementById('stat-die'))
+            document.getElementById('stat-die').textContent = data.die;
+
+        document.getElementById('last-updated').textContent =
+            'Cập nhật: ' + new Date().toLocaleTimeString('vi-VN');
+
+    } catch (err) {
+        console.error('Refresh failed:', err);
+    }
+}
+
+// Auto refresh mỗi 30 giây
+setInterval(refreshStats, 30000);
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

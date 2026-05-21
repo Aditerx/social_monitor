@@ -1,0 +1,86 @@
+# ============================================================
+# docker-compose.yml - Orchestrate nhiều containers
+# ============================================================
+#
+# GIẢI THÍCH DOCKER COMPOSE:
+# Quản lý nhiều container như 1 application.
+# Thay vì chạy từng container thủ công:
+#   docker run postgres ...
+#   docker run my-bot ...
+# Chỉ cần: docker compose up -d
+#
+# SERVICES (các container):
+#   app:      Bot + Dashboard (code của chúng ta)
+#   postgres: PostgreSQL database
+#   nginx:    Reverse proxy (forward HTTP → app)
+#
+# NETWORKS: Các container giao tiếp qua internal network
+# VOLUMES:  Dữ liệu persist khi container restart
+# ============================================================
+
+version: '3.8'
+
+services:
+
+  # ── Service 1: App (Bot + Dashboard) ──────────────────────
+  app:
+    build: .
+    container_name: social_monitor_app
+    restart: unless-stopped     # Tự restart nếu crash (trừ khi manually stop)
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://monitor_user:monitor_pass@postgres:5432/monitor_db
+    env_file:
+      - .env                    # Đọc từ file .env
+    ports:
+      - "8000:8000"             # host:container
+    volumes:
+      - ./logs:/app/logs        # Mount thư mục logs ra host
+      - ./social_monitor.db:/app/social_monitor.db  # Nếu dùng SQLite
+    depends_on:
+      postgres:
+        condition: service_healthy  # Đợi postgres sẵn sàng
+    networks:
+      - monitor_network
+
+  # ── Service 2: PostgreSQL ──────────────────────────────────
+  postgres:
+    image: postgres:15-alpine   # Alpine = image nhỏ hơn
+    container_name: social_monitor_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: monitor_db
+      POSTGRES_USER: monitor_user
+      POSTGRES_PASSWORD: monitor_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persist data
+    healthcheck:
+      # Kiểm tra postgres sẵn sàng nhận kết nối chưa
+      test: ["CMD-SHELL", "pg_isready -U monitor_user -d monitor_db"]
+      interval: 5s      # Kiểm tra mỗi 5 giây
+      timeout: 5s       # Timeout mỗi lần check
+      retries: 5        # Thử lại 5 lần
+    networks:
+      - monitor_network
+
+  # ── Service 3: Nginx (Reverse Proxy) ─────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: social_monitor_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"         # HTTP
+      - "443:443"       # HTTPS
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./ssl:/etc/nginx/ssl        # SSL certificates
+    depends_on:
+      - app
+    networks:
+      - monitor_network
+
+volumes:
+  postgres_data:    # Named volume - persist khi container restart
+
+networks:
+  monitor_network:
+    driver: bridge  # Mạng nội bộ giữa các containers
